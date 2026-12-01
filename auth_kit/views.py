@@ -69,14 +69,52 @@ class StudioPasswordChangeView(PasswordChangeView):
 @login_required
 def profile_view(request):
     profile = UserProfile.for_user(request.user)
+    include_staff = bool(getattr(django_settings, "AUTH_KIT_PRIVACY_GATE_INCLUDE_STAFF", False))
+    privacy_gate_active = (include_staff or not request.user.is_staff) and (
+        profile.privacy_configured_at is None
+    )
+
+    domain_person = None
+    domain_addresses = []
+    has_domain_contact_tab = False
+    handle_domain_post = None
+    try:
+        from domain_kit.views import get_self_service_person, handle_self_service_post
+
+        has_domain_contact_tab = True
+        domain_person = get_self_service_person(request.user, auto_link=True)
+        handle_domain_post = handle_self_service_post
+    except Exception:
+        pass
+
     if request.method == "POST":
+        if privacy_gate_active:
+            messages.warning(
+                request,
+                _("Bitte prüfen und bestätigen Sie zuerst Ihre Datenschutz-Einstellungen."),
+            )
+            return redirect(reverse("auth_kit:profile") + "?tab=privacy&gate=1")
+        post_action = (request.POST.get("action") or "").strip()
+        if (
+            handle_domain_post
+            and post_action in ("save_contact", "create_address", "update_address", "delete_address")
+        ):
+            handle_domain_post(request, domain_person)
+            return redirect(reverse("auth_kit:profile") + "?tab=contact")
+
         form = UserProfileForm(request.POST, request.FILES, instance=profile, user=request.user)
         if form.is_valid():
             form.save()
+            if domain_person and request.user.email and domain_person.email != request.user.email:
+                domain_person.email = request.user.email[:140]
+                domain_person.save(update_fields=["email"])
             messages.success(request, _("Benutzerprofil gespeichert."))
             return redirect("auth_kit:profile")
     else:
         form = UserProfileForm(instance=profile, user=request.user)
+
+    if domain_person is not None:
+        domain_addresses = list(domain_person.addresses.all())
 
     privacy_items = []
     latest_by_key = {}
@@ -96,6 +134,10 @@ def profile_view(request):
     ctx = {
         "form": form,
         "profile": profile,
+        "privacy_gate_active": privacy_gate_active,
+        "has_domain_contact_tab": has_domain_contact_tab,
+        "domain_person": domain_person,
+        "domain_addresses": domain_addresses,
         "privacy_items": privacy_items,
         "contact_visibility_choices": CONTACT_VISIBILITY_CHOICES,
         "consent_logs": ConsentLog.objects.filter(user=request.user)[:20],
@@ -131,12 +173,23 @@ def profile_view(request):
 @require_POST
 def privacy_save_view(request):
     profile = UserProfile.for_user(request.user)
+    was_unconfigured = profile.privacy_configured_at is None
+    include_staff = bool(getattr(django_settings, "AUTH_KIT_PRIVACY_GATE_INCLUDE_STAFF", False))
+    require_ack = was_unconfigured and (include_staff or not request.user.is_staff)
+    ack_checked = request.POST.get("privacy_acknowledge") in ("1", "on", "true", "yes")
+    if require_ack and not ack_checked:
+        messages.error(
+            request,
+            _("Bitte bestätigen Sie die Kenntnisnahme der Datenschutzerklärung, um Ihren Bereich freizuschalten."),
+        )
+        return redirect(reverse("auth_kit:profile") + "?tab=privacy&gate=1")
+
     changed = 0
     for spec in PRIVACY_CONSENT_SPECS:
         key = spec["key"]
         old_val = bool(getattr(profile, key, False))
         new_val = request.POST.get(key) in ("1", "on", "true", "yes")
-        if old_val != new_val or profile.privacy_configured_at is None:
+        if old_val != new_val or was_unconfigured:
             setattr(profile, key, new_val)
             ConsentLog.objects.create(
                 user=request.user,
@@ -150,7 +203,7 @@ def privacy_save_view(request):
 
     new_cv = (request.POST.get("privacy_contact_visibility") or profile.privacy_contact_visibility or "internal").strip()
     valid_cv = dict(CONTACT_VISIBILITY_CHOICES)
-    if new_cv in valid_cv and (new_cv != profile.privacy_contact_visibility or profile.privacy_configured_at is None):
+    if new_cv in valid_cv and (new_cv != profile.privacy_contact_visibility or was_unconfigured):
         profile.privacy_contact_visibility = new_cv
         ConsentLog.objects.create(
             user=request.user,
@@ -163,8 +216,24 @@ def privacy_save_view(request):
         )
         changed += 1
 
+    if was_unconfigured and ack_checked:
+        ConsentLog.objects.create(
+            user=request.user,
+            consent_key="privacy_policy_acknowledged",
+            granted=True,
+            policy_version=PRIVACY_POLICY_VERSION,
+            text_snapshot="Kenntnisnahme der Datenschutzerklärung (Art. 13 DSGVO) & Prüfung der Einwilligungen.",
+            source="profile",
+        )
+
     profile.privacy_configured_at = timezone.now()
     profile.save()
+    if was_unconfigured and (include_staff or not request.user.is_staff):
+        messages.success(
+            request,
+            _("Vielen Dank! Ihre Datenschutz-Einstellungen wurden gespeichert und Ihr Mitgliederbereich ist freigeschaltet."),
+        )
+        return redirect(getattr(django_settings, "LOGIN_REDIRECT_URL", "/app/") or "/app/")
     messages.success(request, _("Datenschutz- & Einwilligungs-Einstellungen wurden protokolliert und gespeichert."))
     return redirect(reverse("auth_kit:profile") + "?tab=privacy")
 

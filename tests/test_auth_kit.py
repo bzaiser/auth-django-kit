@@ -73,6 +73,16 @@ class AuthKitTests(TestCase):
         self.client.force_login(self.user)
         prof_page = self.client.get("/accounts/profile/")
         self.assertEqual(prof_page.status_code, 200)
+        self.assertContains(prof_page, "privacy_acknowledge")
+
+        # Profile POST is blocked until privacy acknowledgement is saved
+        blocked = self.client.post("/accounts/profile/", {"display_name": "Blocked"})
+        self.assertEqual(blocked.status_code, 302)
+        self.assertIn("gate=1", blocked["Location"])
+
+        # Confirm privacy acknowledgement to unlock profile editing
+        ack = self.client.post("/accounts/profile/privacy/", {"privacy_acknowledge": "1"})
+        self.assertEqual(ack.status_code, 302)
 
         resp = self.client.post(
             "/accounts/profile/",
