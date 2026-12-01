@@ -1,26 +1,60 @@
+import json
+
+from django.apps import apps
 from django.conf import settings as django_settings
 from django.contrib import messages
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.template import TemplateDoesNotExist
 from django.template.loader import get_template
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext as _
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .forms import UserProfileForm
-from .models import UserProfile
+from .models import (
+    CONTACT_VISIBILITY_CHOICES,
+    PRIVACY_CONSENT_SPECS,
+    PRIVACY_POLICY_VERSION,
+    ConsentLog,
+    UserProfile,
+)
 
 
 class StudioLoginView(LoginView):
     template_name = "auth_kit/login.html"
     redirect_authenticated_user = True
 
+    def form_valid(self, form):
+        resp = super().form_valid(form)
+        remember = self.request.POST.get("remember_me") in ("1", "on", "true", "yes")
+        if remember:
+            age = getattr(django_settings, "SESSION_COOKIE_AGE", 60 * 60 * 8)
+            self.request.session.set_expiry(age)
+        else:
+            # Session ends immediately when the browser is closed
+            self.request.session.set_expiry(0)
+        return resp
+
 
 class StudioLogoutView(LogoutView):
     next_page = reverse_lazy("auth_kit:login")
+
+    def dispatch(self, request, *args, **kwargs):
+        resp = super().dispatch(request, *args, **kwargs)
+        try:
+            request.session.flush()
+        except Exception:
+            pass
+        cookie_name = getattr(django_settings, "SESSION_COOKIE_NAME", "sessionid")
+        resp.delete_cookie(cookie_name)
+        return resp
 
 
 class StudioPasswordChangeView(PasswordChangeView):
@@ -43,7 +77,31 @@ def profile_view(request):
             return redirect("auth_kit:profile")
     else:
         form = UserProfileForm(instance=profile, user=request.user)
-    ctx = {"form": form, "profile": profile}
+
+    privacy_items = []
+    latest_by_key = {}
+    for cl in ConsentLog.objects.filter(user=request.user)[:60]:
+        latest_by_key.setdefault(cl.consent_key, cl)
+    for spec in PRIVACY_CONSENT_SPECS:
+        key = spec["key"]
+        privacy_items.append({
+            "key": key,
+            "icon": spec["icon"],
+            "title": spec["title"],
+            "declaration": spec["declaration"],
+            "checked": bool(getattr(profile, key, False)),
+            "last_log": latest_by_key.get(key),
+        })
+
+    ctx = {
+        "form": form,
+        "profile": profile,
+        "privacy_items": privacy_items,
+        "contact_visibility_choices": CONTACT_VISIBILITY_CHOICES,
+        "consent_logs": ConsentLog.objects.filter(user=request.user)[:20],
+        "privacy_policy_version": PRIVACY_POLICY_VERSION,
+        "session_hours": max(1, int(getattr(django_settings, "SESSION_COOKIE_AGE", 28800) // 3600)),
+    }
     app_tpl = (getattr(django_settings, "AUTH_KIT_APP_TAB_TEMPLATE", "") or "").strip() or "auth_kit/app_settings_tab.html"
     try:
         get_template(app_tpl)
@@ -67,6 +125,179 @@ def profile_view(request):
         except Exception:
             pass
     return render(request, "auth_kit/profile.html", ctx)
+
+
+@login_required
+@require_POST
+def privacy_save_view(request):
+    profile = UserProfile.for_user(request.user)
+    changed = 0
+    for spec in PRIVACY_CONSENT_SPECS:
+        key = spec["key"]
+        old_val = bool(getattr(profile, key, False))
+        new_val = request.POST.get(key) in ("1", "on", "true", "yes")
+        if old_val != new_val or profile.privacy_configured_at is None:
+            setattr(profile, key, new_val)
+            ConsentLog.objects.create(
+                user=request.user,
+                consent_key=key,
+                granted=new_val,
+                policy_version=PRIVACY_POLICY_VERSION,
+                text_snapshot=spec["declaration"],
+                source="profile",
+            )
+            changed += 1
+
+    new_cv = (request.POST.get("privacy_contact_visibility") or profile.privacy_contact_visibility or "internal").strip()
+    valid_cv = dict(CONTACT_VISIBILITY_CHOICES)
+    if new_cv in valid_cv and (new_cv != profile.privacy_contact_visibility or profile.privacy_configured_at is None):
+        profile.privacy_contact_visibility = new_cv
+        ConsentLog.objects.create(
+            user=request.user,
+            consent_key="privacy_contact_visibility",
+            granted=(new_cv != "none"),
+            value_label=valid_cv[new_cv],
+            policy_version=PRIVACY_POLICY_VERSION,
+            text_snapshot=f"Kontaktdaten-Sichtbarkeit: {valid_cv[new_cv]}",
+            source="profile",
+        )
+        changed += 1
+
+    profile.privacy_configured_at = timezone.now()
+    profile.save()
+    messages.success(request, _("Datenschutz- & Einwilligungs-Einstellungen wurden protokolliert und gespeichert."))
+    return redirect(reverse("auth_kit:profile") + "?tab=privacy")
+
+
+@login_required
+def export_my_data_view(request):
+    """GDPR Art. 15 & Art. 20 self-service personal data export (JSON)."""
+    user = request.user
+    profile = UserProfile.for_user(user)
+    payload = {
+        "exported_at": timezone.now().isoformat(),
+        "account": {
+            "username": user.username,
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "email": user.email,
+            "date_joined": user.date_joined.isoformat() if user.date_joined else "",
+            "last_login": user.last_login.isoformat() if user.last_login else "",
+        },
+        "profile": {
+            "display_name": profile.display_name,
+            "phone": profile.phone,
+            "bio": profile.bio,
+            "language": profile.language,
+            "timezone": profile.timezone,
+            "privacy_public_profile": profile.privacy_public_profile,
+            "privacy_public_photos": profile.privacy_public_photos,
+            "privacy_public_artworks": profile.privacy_public_artworks,
+            "privacy_contact_visibility": profile.privacy_contact_visibility,
+            "privacy_show_online": profile.privacy_show_online,
+            "privacy_newsletter": profile.privacy_newsletter,
+            "privacy_configured_at": profile.privacy_configured_at.isoformat() if profile.privacy_configured_at else None,
+        },
+        "consent_history": [
+            {
+                "consent_key": cl.consent_key,
+                "granted": cl.granted,
+                "value_label": cl.value_label,
+                "policy_version": cl.policy_version,
+                "source": cl.source,
+                "created_at": cl.created_at.isoformat(),
+                "text_snapshot": cl.text_snapshot,
+            }
+            for cl in ConsentLog.objects.filter(user=user)
+        ],
+    }
+
+    if apps.is_installed("list_kit"):
+        try:
+            from list_kit.models import Entry
+            payload["entries"] = [
+                {
+                    "id": str(e.id),
+                    "collection": e.collection.title,
+                    "title": e.title,
+                    "visibility": e.visibility,
+                    "created_at": e.created_at.isoformat() if e.created_at else "",
+                }
+                for e in Entry.objects.filter(created_by=user).select_related("collection")[:200]
+            ]
+        except Exception:
+            pass
+
+    resp = HttpResponse(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        content_type="application/json; charset=utf-8",
+    )
+    resp["Content-Disposition"] = f'attachment; filename="meine-daten-{user.username}.json"'
+    return resp
+
+
+@login_required
+@require_POST
+def request_deletion_view(request):
+    """GDPR Art. 17 deletion request: logs consent revocation & notifies admins if notify_kit is installed."""
+    reason = (request.POST.get("reason") or "").strip()[:400]
+    ConsentLog.objects.create(
+        user=request.user,
+        consent_key="account_deletion_request",
+        granted=False,
+        policy_version=PRIVACY_POLICY_VERSION,
+        text_snapshot=f"Löschanfrage (Art. 17 DSGVO): {reason or 'Ohne Angabe'}",
+        source="profile",
+    )
+    if apps.is_installed("notify_kit"):
+        try:
+            from notify_kit.services import notify_user
+            User = get_user_model()
+            for admin in User.objects.filter(is_staff=True, is_active=True)[:5]:
+                notify_user(
+                    admin,
+                    title=f"DSGVO-Löschanfrage: {request.user.get_full_name() or request.user.username}",
+                    message=f"Benutzer @{request.user.username} ({request.user.email}) hat eine Löschung / Beendigung nach Art. 17 DSGVO angefragt. Hinweis: {reason or '—'}",
+                    level="warning",
+                )
+        except Exception:
+            pass
+    messages.info(
+        request,
+        _("Ihre Löschanfrage nach Art. 17 DSGVO wurde protokolliert und an die Verwaltung übermittelt."),
+    )
+    return redirect(reverse("auth_kit:profile") + "?tab=privacy")
+
+
+@csrf_exempt
+def newsletter_unsubscribe_view(request, token: str):
+    """RFC 8058 1-Click Newsletter Opt-Out (GET or POST, no login required)."""
+    uid = UserProfile.verify_unsubscribe_token(token)
+    user = None
+    if uid is not None:
+        user = get_user_model().objects.filter(pk=uid).first()
+    if not user:
+        return render(request, "auth_kit/newsletter_unsubscribed.html", {"valid": False}, status=400)
+
+    profile = UserProfile.for_user(user)
+    resubscribe = request.method == "POST" and request.POST.get("action") == "resubscribe"
+    new_state = bool(resubscribe)
+    if profile.privacy_newsletter != new_state:
+        profile.privacy_newsletter = new_state
+        profile.save(update_fields=["privacy_newsletter", "updated_at"])
+        ConsentLog.objects.create(
+            user=user,
+            consent_key="privacy_newsletter",
+            granted=new_state,
+            policy_version=PRIVACY_POLICY_VERSION,
+            text_snapshot="Newsletter per 1-Klick-Link " + ("erneut aktiviert." if new_state else "abgemeldet."),
+            source="opt_out_link",
+        )
+    return render(
+        request,
+        "auth_kit/newsletter_unsubscribed.html",
+        {"valid": True, "user_obj": user, "subscribed": new_state, "token": token},
+    )
 
 
 @login_required

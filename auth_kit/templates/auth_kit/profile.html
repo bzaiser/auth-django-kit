@@ -33,6 +33,11 @@
             <i class="bi bi-person-circle me-1"></i>{% trans "Konto & Passwort" %}
         </button>
     </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-privacy-btn" data-bs-toggle="tab" data-bs-target="#pane-privacy" type="button" role="tab" aria-controls="pane-privacy" aria-selected="false" title="{% trans 'Datenschutz & Einwilligungen' %}" aria-label="{% trans 'Datenschutz & Einwilligungen' %}">
+            <i class="bi bi-shield-lock me-1"></i>{% trans "Datenschutz & Einwilligungen" %}
+        </button>
+    </li>
     {% if app_tab_template %}
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="tab-app-btn" data-bs-toggle="tab" data-bs-target="#pane-app" type="button" role="tab" aria-controls="pane-app" aria-selected="false" title="{{ app_tab_label }}" aria-label="{{ app_tab_label }}">
@@ -184,6 +189,108 @@
     </div>
 </div>
 </div><!-- /pane-profile -->
+<div class="tab-pane fade" id="pane-privacy" role="tabpanel" aria-labelledby="tab-privacy-btn">
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-shield-check me-1"></i> {% trans "Einwilligungen & Sichtbarkeit (DSGVO)" %}</span>
+                <span class="badge bg-light text-dark small">Stand {{ privacy_policy_version }}</span>
+            </div>
+            <div class="card-body p-3 p-md-4">
+                <p class="small text-muted mb-3">
+                    {% trans "Hier bestimmen Sie selbst, welche Angaben und Bilder öffentlich sichtbar sein dürfen. Jede Änderung wird nach Art. 7 DSGVO mit Zeitstempel protokolliert und kann jederzeit mit Wirkung für die Zukunft widerrufen werden." %}
+                </p>
+                <form method="post" action="{% url 'auth_kit:privacy_save' %}">
+                    {% csrf_token %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for item in privacy_items %}
+                        <div class="border rounded-3 p-3 bg-body-tertiary bg-opacity-50">
+                            <div class="form-check form-switch d-flex align-items-start gap-2 mb-0">
+                                <input class="form-check-input mt-1 flex-shrink-0" type="checkbox" role="switch"
+                                       name="{{ item.key }}" value="1" id="id_{{ item.key }}"
+                                       {% if item.checked %}checked{% endif %}>
+                                <label class="form-check-label w-100" for="id_{{ item.key }}">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-1">
+                                        <span class="fw-semibold"><i class="bi {{ item.icon }} text-primary me-1"></i>{{ item.title }}</span>
+                                        {% if item.last_log %}
+                                        <span class="badge {% if item.last_log.granted %}text-bg-success{% else %}text-bg-secondary{% endif %} bg-opacity-75" style="font-size: 0.7rem;">
+                                            {% if item.last_log.granted %}Erteilt{% else %}Widerrufen{% endif %} · {{ item.last_log.created_at|date:"d.m.Y H:i" }}
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="small text-muted mt-1">{{ item.declaration }}</div>
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                        <div class="border rounded-3 p-3 bg-body-tertiary bg-opacity-50">
+                            <label class="form-label fw-semibold small mb-1" for="id_privacy_contact_visibility">
+                                <i class="bi bi-telephone-outbound text-primary me-1"></i>{% trans "Sichtbarkeit meiner Kontaktdaten (E-Mail / Telefon)" %}
+                            </label>
+                            <select name="privacy_contact_visibility" id="id_privacy_contact_visibility" class="form-select form-select-sm">
+                                {% for cv_k, cv_l in contact_visibility_choices %}
+                                <option value="{{ cv_k }}" {% if profile.privacy_contact_visibility == cv_k %}selected{% endif %}>{{ cv_l }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text small">{% trans "Legt fest, wer Ihre E-Mail-Adresse oder Telefonnummer sehen darf." %}</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold">
+                            <i class="bi bi-check2-circle me-1"></i> {% trans "Einwilligungen speichern" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 d-flex flex-column gap-3">
+        <div class="card shadow-sm">
+            <div class="card-header"><i class="bi bi-file-earmark-arrow-down me-1"></i> {% trans "Ihre Betroffenenrechte (Art. 15–20)" %}</div>
+            <div class="card-body p-3 d-flex flex-column gap-2">
+                <p class="small text-muted mb-1">{% trans "Laden Sie Ihre gespeicherten Konto-, Profil- und Einwilligungsdaten jederzeit als JSON-Datei herunter." %}</p>
+                <a href="{% url 'auth_kit:export_my_data' %}" class="btn btn-outline-primary btn-sm rounded-pill">
+                    <i class="bi bi-download me-1"></i> {% trans "Meine Daten herunterladen (JSON)" %}
+                </a>
+                <hr class="my-2">
+                <div class="small text-muted">
+                    <i class="bi bi-clock-history me-1"></i>{% trans "Sitzungsdauer:" %} <strong>{{ session_hours }} {% trans "Std." %}</strong> {% trans "(bei Abmeldung sofort gelöscht)." %}
+                </div>
+                <hr class="my-2">
+                <form method="post" action="{% url 'auth_kit:request_deletion' %}" onsubmit="return confirm('Löschanfrage nach Art. 17 DSGVO an die Verwaltung senden?');">
+                    {% csrf_token %}
+                    <label class="form-label small fw-semibold mb-1">{% trans "Löschung / Beendigung anfragen (Art. 17)" %}</label>
+                    <input type="text" name="reason" class="form-control form-control-sm mb-2" placeholder="{% trans 'Optionaler Hinweis…' %}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill w-100">
+                        <i class="bi bi-trash3 me-1"></i> {% trans "Löschanfrage senden" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {% if consent_logs %}
+        <div class="card shadow-sm">
+            <div class="card-header"><i class="bi bi-journal-check me-1"></i> {% trans "Einwilligungs-Protokoll" %}</div>
+            <div class="list-group list-group-flush small" style="max-height: 260px; overflow-y: auto;">
+                {% for cl in consent_logs %}
+                <div class="list-group-item py-2">
+                    <div class="d-flex justify-content-between align-items-center gap-1">
+                        <span class="fw-semibold text-truncate">{{ cl.consent_key }}</span>
+                        <span class="badge {% if cl.granted %}text-bg-success{% else %}text-bg-secondary{% endif %}">{% if cl.granted %}Ja{% else %}Nein{% endif %}</span>
+                    </div>
+                    <div class="text-muted" style="font-size: 0.72rem;">{{ cl.created_at|date:"d.m.Y H:i" }} · {{ cl.get_source_display }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+</div><!-- /pane-privacy -->
 {% if app_tab_template %}
 <div class="tab-pane fade" id="pane-app" role="tabpanel" aria-labelledby="tab-app-btn">
     {% include app_tab_template %}

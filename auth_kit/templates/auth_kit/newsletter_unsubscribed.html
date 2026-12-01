@@ -1,0 +1,36 @@
+{% extends "design_studio/layouts/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Newsletter-Abmeldung" %}{% endblock %}
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4 text-center">
+                {% if not valid %}
+                <i class="bi bi-exclamation-triangle text-warning fs-1 d-block mb-2"></i>
+                <h1 class="h4 fw-bold mb-2">{% trans "Ungültiger oder abgelaufener Abmeldelink" %}</h1>
+                <p class="text-muted small mb-3">{% trans "Bitte melden Sie sich in Ihrem Profil an, um Ihre Newsletter-Einstellungen anzupassen." %}</p>
+                <a href="{% url 'auth_kit:login' %}" class="btn btn-primary btn-sm rounded-pill px-4">{% trans "Zum Login" %}</a>
+                {% elif subscribed %}
+                <i class="bi bi-envelope-check text-success fs-1 d-block mb-2"></i>
+                <h1 class="h4 fw-bold mb-2">{% trans "Newsletter wieder aktiviert" %}</h1>
+                <p class="text-muted small mb-3">{% trans "Sie erhalten künftig wieder Vereinsinfos und Newsletter." %}</p>
+                <a href="/" class="btn btn-outline-primary btn-sm rounded-pill px-4">{% trans "Zur Startseite" %}</a>
+                {% else %}
+                <i class="bi bi-check-circle text-success fs-1 d-block mb-2"></i>
+                <h1 class="h4 fw-bold mb-2">{% trans "Erfolgreich abgemeldet" %}</h1>
+                <p class="text-muted small mb-3">{% trans "Sie wurden vom Newsletter abgemeldet. Ihr Widerruf wurde nach Art. 7 DSGVO protokolliert." %}</p>
+                <form method="post" class="d-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="resubscribe">
+                    <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill px-3">{% trans "Versehentlich? Wieder anmelden" %}</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
