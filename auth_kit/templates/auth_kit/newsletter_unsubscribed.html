@@ -17,7 +17,7 @@
                 {% elif subscribed %}
                 <i class="bi bi-envelope-check text-success fs-1 d-block mb-2"></i>
                 <h1 class="h4 fw-bold mb-2">{% trans "Newsletter wieder aktiviert" %}</h1>
-                <p class="text-muted small mb-3">{% trans "Sie erhalten künftig wieder Vereinsinfos und Newsletter." %}</p>
+                <p class="text-muted small mb-3">{% if ds_is_npo_profile %}{% trans "Sie erhalten künftig wieder Vereinsinfos und Newsletter." %}{% else %}{% trans "Sie erhalten künftig wieder Neuigkeiten und Newsletter." %}{% endif %}</p>
                 <a href="/" class="btn btn-outline-primary btn-sm rounded-pill px-4">{% trans "Zur Startseite" %}</a>
                 {% else %}
                 <i class="bi bi-check-circle text-success fs-1 d-block mb-2"></i>

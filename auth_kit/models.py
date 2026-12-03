@@ -45,7 +45,7 @@ PRIVACY_CONSENT_SPECS = [
     {
         "key": "privacy_newsletter",
         "icon": "bi-envelope-heart",
-        "title": "Newsletter & Vereinsinfos per E-Mail",
+        "title": "Newsletter & Neuigkeiten per E-Mail",
         "declaration": (
             "Ich möchte Rundmails, Veranstaltungshinweise und Newsletter per E-Mail erhalten. "
             "Abmeldung jederzeit hier oder über den 1-Klick-Abmeldelink in jeder Mail möglich."
