@@ -6,6 +6,7 @@
 {% block content %}
 {% url 'design_studio:studio' as ds_studio_url %}
 {% url 'design_studio:branding' as ds_branding_url %}
+{% url 'site_kit:manage' as site_manage_url %}
 {% url 'ops_kit:updates' as ops_updates_url %}
 {% url 'ops_kit:backups' as ops_backups_url %}
 {% url 'domain_kit:self_service' as domain_me_url %}
@@ -80,6 +81,13 @@
     <li class="nav-item">
         <a class="nav-link" href="{{ ds_branding_url }}" title="{% trans 'Verein & Branding' %}">
             <i class="bi bi-award me-1"></i>{% trans "Verein & Branding" %}
+        </a>
+    </li>
+    {% endif %}
+    {% if request.user.is_staff and site_manage_url %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ site_manage_url }}" title="{% trans 'Webseite verwalten' %}">
+            <i class="bi bi-globe2 me-1"></i>{% trans "Webseite" %}
         </a>
     </li>
     {% endif %}
