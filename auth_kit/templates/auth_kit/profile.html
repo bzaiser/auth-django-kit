@@ -47,20 +47,20 @@
 {% endif %}
 <ul class="nav folder-tabs-bar mb-0" id="authHubTabs" role="tablist">
     <li class="nav-item" role="presentation">
-        <button class="nav-link {% if not privacy_gate_active %}active{% else %}disabled opacity-50{% endif %}" id="tab-profile-btn" {% if not privacy_gate_active %}data-bs-toggle="tab" data-bs-target="#pane-profile"{% else %}disabled title="{% trans 'Erst nach Datenschutz-Bestätigung verfügbar' %}"{% endif %} type="button" role="tab" aria-controls="pane-profile" aria-selected="{% if not privacy_gate_active %}true{% else %}false{% endif %}">
-            <i class="bi {% if privacy_gate_active %}bi-lock{% else %}bi-person-circle{% endif %} me-1"></i>{% trans "Konto & Passwort" %}
+        <button class="nav-link {% if not privacy_gate_active %}active{% else %}disabled opacity-50{% endif %}" id="tab-profile-btn" {% if not privacy_gate_active %}data-bs-toggle="tab" data-bs-target="#pane-profile"{% else %}disabled title="{% trans 'Erst nach Datenschutz-Bestätigung verfügbar' %}"{% endif %} type="button" role="tab" aria-controls="pane-profile" aria-selected="{% if not privacy_gate_active %}true{% else %}false{% endif %}" title="{% trans 'Konto & Passwort' %}">
+            <i class="bi {% if privacy_gate_active %}bi-lock{% else %}bi-person-circle{% endif %} me-1"></i>{% trans "Konto" %}
         </button>
     </li>
     {% if has_domain_contact_tab %}
     <li class="nav-item" role="presentation">
-        <button class="nav-link {% if privacy_gate_active %}disabled opacity-50{% endif %}" id="tab-contact-btn" {% if not privacy_gate_active %}data-bs-toggle="tab" data-bs-target="#pane-contact"{% else %}disabled title="{% trans 'Erst nach Datenschutz-Bestätigung verfügbar' %}"{% endif %} type="button" role="tab" aria-controls="pane-contact" aria-selected="false">
-            <i class="bi {% if privacy_gate_active %}bi-lock{% else %}bi-person-vcard{% endif %} me-1"></i>{% trans "Kontakt & Adresse" %}
+        <button class="nav-link {% if privacy_gate_active %}disabled opacity-50{% endif %}" id="tab-contact-btn" {% if not privacy_gate_active %}data-bs-toggle="tab" data-bs-target="#pane-contact"{% else %}disabled title="{% trans 'Erst nach Datenschutz-Bestätigung verfügbar' %}"{% endif %} type="button" role="tab" aria-controls="pane-contact" aria-selected="false" title="{% trans 'Kontakt & Adresse' %}">
+            <i class="bi {% if privacy_gate_active %}bi-lock{% else %}bi-person-vcard{% endif %} me-1"></i>{% trans "Kontakt" %}
         </button>
     </li>
     {% endif %}
     <li class="nav-item" role="presentation">
         <button class="nav-link {% if privacy_gate_active %}active{% endif %}" id="tab-privacy-btn" data-bs-toggle="tab" data-bs-target="#pane-privacy" type="button" role="tab" aria-controls="pane-privacy" aria-selected="{% if privacy_gate_active %}true{% else %}false{% endif %}" title="{% trans 'Datenschutz & Einwilligungen' %}" aria-label="{% trans 'Datenschutz & Einwilligungen' %}">
-            <i class="bi bi-shield-lock me-1"></i>{% trans "Datenschutz & Einwilligungen" %}{% if privacy_gate_active %} <span class="badge text-bg-warning ms-1">!</span>{% endif %}
+            <i class="bi bi-shield-lock me-1"></i>{% trans "Datenschutz" %}{% if privacy_gate_active %} <span class="badge text-bg-warning ms-1">!</span>{% endif %}
         </button>
     </li>
     {% if app_tab_template %}
@@ -80,13 +80,13 @@
     {% if request.user.is_staff and ds_branding_url %}
     <li class="nav-item">
         <a class="nav-link" href="{{ ds_branding_url }}" title="{% if ds_is_npo_profile %}{% trans 'Verein & Branding' %}{% else %}{% trans 'Organisation & Branding' %}{% endif %}">
-            <i class="bi bi-award me-1"></i>{% if ds_is_npo_profile %}{% trans "Verein & Branding" %}{% else %}{% trans "Organisation & Branding" %}{% endif %}
+            <i class="bi bi-award me-1"></i>{% trans "Branding" %}
         </a>
     </li>
     {% endif %}
     {% if request.user.is_staff and site_manage_url %}
     <li class="nav-item">
-        <a class="nav-link" href="{{ site_manage_url }}" title="{% trans 'Webseite verwalten' %}">
+        <a class="nav-link" href="{{ site_manage_url }}" title="{% trans 'Webseite & Seiten verwalten' %}">
             <i class="bi bi-globe2 me-1"></i>{% trans "Webseite" %}
         </a>
     </li>
@@ -94,14 +94,14 @@
     {% if request.user.is_staff and ops_updates_url %}
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="tab-updates-btn" data-bs-toggle="tab" data-bs-target="#pane-updates" type="button" role="tab" aria-controls="pane-updates" aria-selected="false" title="{% trans 'Auto-Updates' %}" aria-label="{% trans 'Auto-Updates' %}">
-            <i class="bi bi-cloud-download me-1"></i>{% trans "Auto-Updates" %}
+            <i class="bi bi-cloud-download me-1"></i>{% trans "Updates" %}
         </button>
     </li>
     {% endif %}
     {% if request.user.is_staff and ops_backups_url %}
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="tab-backups-btn" data-bs-toggle="tab" data-bs-target="#pane-backups" type="button" role="tab" aria-controls="pane-backups" aria-selected="false" title="{% trans 'Datensicherung' %}" aria-label="{% trans 'Datensicherung' %}">
-            <i class="bi bi-shield-check me-1"></i>{% trans "Datensicherung" %}
+            <i class="bi bi-shield-check me-1"></i>{% trans "Backup" %}
         </button>
     </li>
     {% endif %}
