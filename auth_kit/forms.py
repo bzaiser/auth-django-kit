@@ -22,7 +22,7 @@ class UserProfileForm(forms.ModelForm):
             "notify_email",
         ]
         widgets = {
-            "avatar": forms.ClearableFileInput(attrs={"accept": "image/*", "class": "form-control form-control-sm"}),
+            "avatar": forms.ClearableFileInput(attrs={"accept": "image/*", "class": "form-control form-control-sm", "data-ds-crop": "profile:square"}),
             "avatar_color": forms.TextInput(attrs={"type": "color", "class": "form-control form-control-color"}),
             "bio": forms.Textarea(attrs={"rows": 3}),
         }
