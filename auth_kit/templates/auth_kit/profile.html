@@ -78,10 +78,10 @@
     </li>
     {% endif %}
     {% if request.user.is_staff and ds_branding_url %}
-    <li class="nav-item">
-        <a class="nav-link" href="{{ ds_branding_url }}" title="{% if ds_is_npo_profile %}{% trans 'Verein & Branding' %}{% else %}{% trans 'Organisation & Branding' %}{% endif %}">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-branding-btn" data-bs-toggle="tab" data-bs-target="#pane-branding" type="button" role="tab" aria-controls="pane-branding" aria-selected="false" title="{% if ds_is_npo_profile %}{% trans 'Verein & Branding' %}{% else %}{% trans 'Organisation & Branding' %}{% endif %}" aria-label="{% trans 'Branding' %}">
             <i class="bi bi-award me-1"></i>{% trans "Branding" %}
-        </a>
+        </button>
     </li>
     {% endif %}
     {% if request.user.is_staff and site_manage_url %}
@@ -466,6 +466,20 @@
     {% with ds_studio_next=request.path|add:"?tab=design" %}
         {% include "design_studio/partials/studio_content.html" %}
     {% endwith %}
+</div>
+{% endif %}
+{% if request.user.is_staff and ds_branding_url %}
+<div class="tab-pane fade" id="pane-branding" role="tabpanel" aria-labelledby="tab-branding-btn">
+    {% if bp %}
+        {% with ds_branding_next=request.path|add:"?tab=branding" %}
+            {% include "design_studio/partials/branding_content.html" %}
+        {% endwith %}
+    {% else %}
+        <div class="alert alert-warning mb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>{% trans "Branding-Einstellungen konnten nicht geladen werden." %}</span>
+            <a href="{{ ds_branding_url }}" class="btn btn-sm btn-primary rounded-pill px-3">{% trans "Direkt öffnen" %}</a>
+        </div>
+    {% endif %}
 </div>
 {% endif %}
 {% if request.user.is_staff and ops_updates_url %}

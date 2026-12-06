@@ -166,6 +166,11 @@ def profile_view(request):
             ctx.update(get_backups_context())
         except Exception:
             pass
+        try:
+            from design_studio.views import get_branding_editor_context
+            ctx.update(get_branding_editor_context())
+        except Exception:
+            pass
     return render(request, "auth_kit/profile.html", ctx)
 
 
