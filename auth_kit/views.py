@@ -171,6 +171,11 @@ def profile_view(request):
             ctx.update(get_branding_editor_context())
         except Exception:
             pass
+        try:
+            from commerce_kit.models import CommerceSettings
+            ctx["commerce_cfg"] = CommerceSettings.get_solo()
+        except Exception:
+            pass
     return render(request, "auth_kit/profile.html", ctx)
 
 
