@@ -6,6 +6,7 @@ app_name = "auth_kit"
 
 urlpatterns = [
     path("login/", views.StudioLoginView.as_view(), name="login"),
+    path("register/", views.register_view, name="register"),
     path("logout/", views.StudioLogoutView.as_view(), name="logout"),
     path("profile/", views.profile_view, name="profile"),
     path("profile/privacy/", views.privacy_save_view, name="privacy_save"),

@@ -20,6 +20,7 @@ ALLOWED_PREFIXES = (
     "/accounts/privacy/",
     "/accounts/logout/",
     "/accounts/login/",
+    "/accounts/register/",
     "/accounts/password/",
     "/static/",
     "/media/",

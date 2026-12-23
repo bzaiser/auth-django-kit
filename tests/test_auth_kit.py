@@ -111,6 +111,51 @@ class AuthKitTests(TestCase):
         self.assertEqual(len(self.user.auth_kit_profile.api_token), 48)
 
 
+    def test_optional_self_registration_and_gdpr_consent(self):
+        from auth_kit.models import ConsentLog
+
+        # Disabled by default
+        r_off = self.client.get("/accounts/register/")
+        self.assertEqual(r_off.status_code, 404)
+
+        with self.settings(AUTH_KIT_ALLOW_REGISTRATION=True):
+            login_html = self.client.get("/accounts/login/").content.decode("utf-8")
+            self.assertIn("/accounts/register/", login_html)
+
+            r_get = self.client.get("/accounts/register/")
+            self.assertEqual(r_get.status_code, 200)
+
+            # Honeypot silently drops bot without creating user
+            r_bot = self.client.post("/accounts/register/", {
+                "_ak_website": "https://spam.example",
+                "username": "botuser",
+                "email": "bot@example.com",
+                "password1": "StrongPass2026!",
+                "password2": "StrongPass2026!",
+                "privacy_acknowledge": "on",
+            })
+            self.assertEqual(r_bot.status_code, 302)
+            self.assertFalse(get_user_model().objects.filter(username="botuser").exists())
+
+            # Legitimate registration creates user, profile & ConsentLog
+            r_ok = self.client.post("/accounts/register/", {
+                "username": "clara",
+                "email": "clara@example.com",
+                "first_name": "Clara",
+                "last_name": "Muster",
+                "password1": "StrongPass2026!",
+                "password2": "StrongPass2026!",
+                "privacy_acknowledge": "on",
+            })
+            self.assertEqual(r_ok.status_code, 302)
+            clara = get_user_model().objects.get(username="clara")
+            self.assertIsNotNone(clara.auth_kit_profile.privacy_configured_at)
+            self.assertTrue(
+                ConsentLog.objects.filter(
+                    user=clara, consent_key="privacy_policy_acknowledged", granted=True, source="registration"
+                ).exists()
+            )
+
     def test_no_missing_migrations(self):
         call_command("makemigrations", "auth_kit", "--check", "--dry-run", verbosity=0)
 

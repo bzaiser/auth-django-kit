@@ -1,12 +1,14 @@
+import hashlib
 import json
 
 from django.apps import apps
 from django.conf import settings as django_settings
 from django.contrib import messages
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, login as auth_login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
-from django.http import HttpResponse
+from django.core.cache import cache
+from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.template import TemplateDoesNotExist
 from django.template.loader import get_template
@@ -17,7 +19,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
-from .forms import UserProfileForm
+from .forms import UserProfileForm, UserRegistrationForm
 from .models import (
     CONTACT_VISIBILITY_CHOICES,
     PRIVACY_CONSENT_SPECS,
@@ -31,6 +33,11 @@ class StudioLoginView(LoginView):
     template_name = "auth_kit/login.html"
     redirect_authenticated_user = True
 
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["allow_registration"] = bool(getattr(django_settings, "AUTH_KIT_ALLOW_REGISTRATION", False))
+        return ctx
+
     def form_valid(self, form):
         resp = super().form_valid(form)
         remember = self.request.POST.get("remember_me") in ("1", "on", "true", "yes")
@@ -41,6 +48,73 @@ class StudioLoginView(LoginView):
             # Session ends immediately when the browser is closed
             self.request.session.set_expiry(0)
         return resp
+
+
+def _get_reg_client_ip(request) -> str:
+    try:
+        from ops_kit.security_monitor import get_client_ip
+        return get_client_ip(request) or "unknown"
+    except Exception:
+        return (request.META.get("REMOTE_ADDR") or "unknown").strip() or "unknown"
+
+
+def register_view(request):
+    """Optional GDPR-compliant self-registration enabled via AUTH_KIT_ALLOW_REGISTRATION=True."""
+    if not bool(getattr(django_settings, "AUTH_KIT_ALLOW_REGISTRATION", False)):
+        raise Http404("Registrierung ist nicht aktiviert.")
+    if request.user.is_authenticated:
+        return redirect(getattr(django_settings, "LOGIN_REDIRECT_URL", "/app/") or "/app/")
+
+    if request.method == "POST":
+        # Honeypot check (silent drop)
+        if (request.POST.get("_ak_website") or "").strip():
+            messages.success(request, _("Konto erfolgreich erstellt."))
+            return redirect("auth_kit:login")
+
+        # IP rate limit (max 5 registrations / hour per IP hash)
+        ip = _get_reg_client_ip(request)
+        rl_key = f"auth_kit:reg:{hashlib.sha256(ip.encode('utf-8')).hexdigest()[:24]}"
+        max_per_hour = int(getattr(django_settings, "AUTH_KIT_REGISTER_RATE_LIMIT", 5) or 5)
+        cnt = int(cache.get(rl_key) or 0)
+        if max_per_hour > 0 and cnt >= max_per_hour:
+            messages.error(request, _("Zu viele Registrierungen in kurzer Zeit. Bitte versuchen Sie es später erneut."))
+            return render(request, "auth_kit/register.html", {"form": UserRegistrationForm(request.POST)}, status=429)
+
+        form = UserRegistrationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            profile = UserProfile.for_user(user)
+            profile.display_name = (user.get_full_name() or user.username)[:80]
+            profile.privacy_configured_at = timezone.now()
+            profile.save(update_fields=["display_name", "privacy_configured_at", "updated_at"])
+            ConsentLog.objects.create(
+                user=user,
+                consent_key="privacy_policy_acknowledged",
+                granted=True,
+                policy_version=PRIVACY_POLICY_VERSION,
+                text_snapshot="Kenntnisnahme der Datenschutzerklärung & Einwilligung bei Registrierung (Art. 6 Abs. 1 lit. a / Art. 13 DSGVO).",
+                source="registration",
+            )
+            cache.set(rl_key, cnt + 1, timeout=3600)
+            try:
+                from ops_kit.models import log_audit
+                log_audit(user, "auth.register", target=user.username, details="Selbst-Registrierung", request=request)
+            except Exception:
+                pass
+            auth_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+            messages.success(request, _("Willkommen! Ihr Konto wurde erfolgreich erstellt."))
+            return redirect(getattr(django_settings, "LOGIN_REDIRECT_URL", "/app/") or "/app/")
+    else:
+        form = UserRegistrationForm()
+
+    return render(
+        request,
+        "auth_kit/register.html",
+        {
+            "form": form,
+            "has_site_kit": apps.is_installed("site_kit"),
+        },
+    )
 
 
 class StudioLogoutView(LogoutView):
