@@ -1,0 +1,561 @@
+# Managed by django-language-kit (langkit). Do not append manually.
+msgid ""
+msgstr ""
+"Project-Id-Version: auth-django-kit\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: auth_kit/templates/auth_kit/profile.html:434
+msgid "(bei Abmeldung sofort gelöscht)."
+msgstr "(bei Abmeldung sofort gelöscht)."
+
+#: auth_kit/templates/auth_kit/profile.html:151
+msgid "API-Token"
+msgstr "API-Token"
+
+#: auth_kit/templates/auth_kit/profile.html:143
+msgid "Abmelden"
+msgstr "Abmelden"
+
+#: auth_kit/templates/auth_kit/profile.html:344
+msgid "Adresse anlegen"
+msgstr "Adresse anlegen"
+
+#: auth_kit/templates/auth_kit/profile.html:319
+msgid "Aktualisieren"
+msgstr "Aktualisieren"
+
+#: auth_kit/templates/auth_kit/login.html:31
+msgid "Angemeldet bleiben (sonst automatische Abmeldung beim Schließen des Browsers)"
+msgstr "Angemeldet bleiben (sonst automatische Abmeldung beim Schließen des Browsers)"
+
+#: auth_kit/templates/auth_kit/login.html:12 auth_kit/templates/auth_kit/login.html:35 auth_kit/templates/auth_kit/login.html:4
+msgid "Anmelden"
+msgstr "Anmelden"
+
+#: auth_kit/templates/auth_kit/profile.html:179
+msgid "Anzeigename"
+msgstr "Anzeigename"
+
+#: auth_kit/views.py:225
+msgid "App-Einstellungen"
+msgstr "App-Einstellungen"
+
+#: auth_kit/templates/auth_kit/profile.html:104
+msgid "Auto-Updates"
+msgstr "Auto-Updates"
+
+#: auth_kit/templates/auth_kit/profile.html:515
+msgid "Auto-Updates noch nicht initialisiert (bitte ops-django-kit aktualisieren und manage.py migrate ausführen)."
+msgstr "Auto-Updates noch nicht initialisiert (bitte ops-django-kit aktualisieren und manage.py migrate ausführen)."
+
+#: auth_kit/templates/auth_kit/profile.html:207
+msgid "Avatar"
+msgstr "Avatar"
+
+#: auth_kit/templates/auth_kit/profile.html:175
+msgid "Avatar-Bild"
+msgstr "Avatar-Bild"
+
+#: auth_kit/templates/auth_kit/profile.html:112
+msgid "Backup"
+msgstr "Backup"
+
+#: auth_kit/templates/auth_kit/profile.html:249
+msgid "Benutzer:"
+msgstr "Benutzer:"
+
+#: auth_kit/forms.py:11 auth_kit/templates/auth_kit/login.html:21
+msgid "Benutzername"
+msgstr "Benutzername"
+
+#: auth_kit/templates/auth_kit/profile.html:4
+msgid "Benutzerprofil"
+msgstr "Benutzerprofil"
+
+#: auth_kit/views.py:185
+msgid "Benutzerprofil gespeichert."
+msgstr "Benutzerprofil gespeichert."
+
+#: auth_kit/templates/auth_kit/register.html:70
+msgid "Bereits registriert?"
+msgstr "Bereits registriert?"
+
+#: auth_kit/templates/auth_kit/profile.html:297
+msgid "Bezeichnung"
+msgstr "Bezeichnung"
+
+#: auth_kit/templates/auth_kit/profile.html:331
+msgid "Bezeichnung (z. B. Privat)"
+msgstr "Bezeichnung (z. B. Privat)"
+
+#: auth_kit/templates/auth_kit/profile.html:211
+msgid "Bio / Notiz"
+msgstr "Bio / Notiz"
+
+#: auth_kit/views.py:267
+msgid "Bitte bestätigen Sie die Kenntnisnahme der Datenschutzerklärung, um Ihren Bereich freizuschalten."
+msgstr "Bitte bestätigen Sie die Kenntnisnahme der Datenschutzerklärung, um Ihren Bereich freizuschalten."
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:15
+msgid "Bitte melden Sie sich in Ihrem Profil an, um Ihre Newsletter-Einstellungen anzupassen."
+msgstr "Bitte melden Sie sich in Ihrem Profil an, um Ihre Newsletter-Einstellungen anzupassen."
+
+#: auth_kit/views.py:168
+msgid "Bitte prüfen und bestätigen Sie zuerst Ihre Datenschutz-Einstellungen."
+msgstr "Bitte prüfen und bestätigen Sie zuerst Ihre Datenschutz-Einstellungen."
+
+#: auth_kit/templates/auth_kit/profile.html:83 auth_kit/templates/auth_kit/profile.html:84
+msgid "Branding"
+msgstr "Branding"
+
+#: auth_kit/templates/auth_kit/profile.html:487
+msgid "Branding-Einstellungen konnten nicht geladen werden."
+msgstr "Branding-Einstellungen konnten nicht geladen werden."
+
+#: auth_kit/forms.py:13
+msgid "Buchstaben, Ziffern sowie @/./+/-/_."
+msgstr "Buchstaben, Ziffern sowie @/./+/-/_."
+
+#: auth_kit/templates/auth_kit/profile.html:64
+msgid "Datenschutz"
+msgstr "Datenschutz"
+
+#: auth_kit/templates/auth_kit/profile.html:63
+msgid "Datenschutz & Einwilligungen"
+msgstr "Datenschutz & Einwilligungen"
+
+#: auth_kit/views.py:321
+msgid "Datenschutz- & Einwilligungs-Einstellungen wurden protokolliert und gespeichert."
+msgstr "Datenschutz- & Einwilligungs-Einstellungen wurden protokolliert und gespeichert."
+
+#: auth_kit/templates/auth_kit/profile.html:408
+msgid "Datenschutzerklärung"
+msgstr "Datenschutzerklärung"
+
+#: auth_kit/templates/auth_kit/register.html:60
+msgid "Datenschutzerklärung lesen"
+msgstr "Datenschutzerklärung lesen"
+
+#: auth_kit/templates/auth_kit/profile.html:111
+msgid "Datensicherung"
+msgstr "Datensicherung"
+
+#: auth_kit/templates/auth_kit/profile.html:529
+msgid "Datensicherung noch nicht initialisiert."
+msgstr "Datensicherung noch nicht initialisiert."
+
+#: auth_kit/templates/auth_kit/profile.html:76 auth_kit/templates/auth_kit/profile.html:77
+msgid "Design & Menü"
+msgstr "Design & Menü"
+
+#: auth_kit/forms.py:52
+msgid "Die beiden Passwörter stimmen nicht überein."
+msgstr "Die beiden Passwörter stimmen nicht überein."
+
+#: auth_kit/forms.py:37
+msgid "Dieser Benutzername ist bereits vergeben."
+msgstr "Dieser Benutzername ist bereits vergeben."
+
+#: auth_kit/templates/auth_kit/profile.html:488 auth_kit/templates/auth_kit/profile.html:502 auth_kit/templates/auth_kit/profile.html:516 auth_kit/templates/auth_kit/profile.html:530
+msgid "Direkt öffnen"
+msgstr "Direkt öffnen"
+
+#: auth_kit/templates/auth_kit/profile.html:34
+msgid "Django Admin"
+msgstr "Django Admin"
+
+#: auth_kit/forms.py:72 auth_kit/templates/auth_kit/profile.html:183 auth_kit/templates/auth_kit/profile.html:264
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#: auth_kit/forms.py:15
+msgid "E-Mail-Adresse"
+msgstr "E-Mail-Adresse"
+
+#: auth_kit/templates/auth_kit/profile.html:218
+msgid "E-Mail-Benachrichtigungen erhalten"
+msgstr "E-Mail-Benachrichtigungen erhalten"
+
+#: auth_kit/templates/auth_kit/profile.html:19
+msgid "Einstellungen & Verwaltung"
+msgstr "Einstellungen & Verwaltung"
+
+#: auth_kit/templates/auth_kit/profile.html:359
+msgid "Einwilligungen & Sichtbarkeit (DSGVO)"
+msgstr "Einwilligungen & Sichtbarkeit (DSGVO)"
+
+#: auth_kit/templates/auth_kit/profile.html:416
+msgid "Einwilligungen speichern"
+msgstr "Einwilligungen speichern"
+
+#: auth_kit/templates/auth_kit/profile.html:416
+msgid "Einwilligungen speichern & Mitgliederbereich freischalten"
+msgstr "Einwilligungen speichern & Mitgliederbereich freischalten"
+
+#: auth_kit/templates/auth_kit/profile.html:450
+msgid "Einwilligungs-Protokoll"
+msgstr "Einwilligungs-Protokoll"
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:24
+msgid "Erfolgreich abgemeldet"
+msgstr "Erfolgreich abgemeldet"
+
+#: auth_kit/templates/auth_kit/profile.html:51 auth_kit/templates/auth_kit/profile.html:57
+msgid "Erst nach Datenschutz-Bestätigung verfügbar"
+msgstr "Erst nach Datenschutz-Bestätigung verfügbar"
+
+#: auth_kit/templates/auth_kit/profile.html:29
+msgid "Ersteinrichtung"
+msgstr "Ersteinrichtung"
+
+#: auth_kit/templates/auth_kit/profile.html:380
+msgid "Erteilt"
+msgstr "Erteilt"
+
+#: auth_kit/forms.py:44
+msgid "Für diese E-Mail-Adresse existiert bereits ein Konto."
+msgstr "Für diese E-Mail-Adresse existiert bereits ein Konto."
+
+#: auth_kit/templates/auth_kit/profile.html:268
+msgid "Geburtsdatum"
+msgstr "Geburtsdatum"
+
+#: auth_kit/templates/auth_kit/profile.html:302 auth_kit/templates/auth_kit/profile.html:335
+msgid "Hauptadresse"
+msgstr "Hauptadresse"
+
+#: auth_kit/templates/auth_kit/profile.html:364
+msgid "Hier bestimmen Sie selbst, welche Angaben und Bilder öffentlich sichtbar sein dürfen. Jede Änderung wird nach Art. 7 DSGVO mit Zeitstempel protokolliert und kann jederzeit mit Wirkung für die Zukunft widerrufen werden."
+msgstr "Hier bestimmen Sie selbst, welche Angaben und Bilder öffentlich sichtbar sein dürfen. Jede Änderung wird nach Art. 7 DSGVO mit Zeitstempel protokolliert und kann jederzeit mit Wirkung für die Zukunft widerrufen werden."
+
+#: auth_kit/templates/auth_kit/profile.html:408
+msgid "Ich habe die"
+msgstr "Ich habe die"
+
+#: auth_kit/forms.py:21
+msgid "Ich habe die Datenschutzerklärung zur Kenntnis genommen und willige in die Verarbeitung meiner Kontodaten ein."
+msgstr "Ich habe die Datenschutzerklärung zur Kenntnis genommen und willige in die Verarbeitung meiner Kontodaten ein."
+
+#: auth_kit/templates/auth_kit/profile.html:426
+msgid "Ihre Betroffenenrechte (Art. 15–20)"
+msgstr "Ihre Betroffenenrechte (Art. 15–20)"
+
+#: auth_kit/views.py:420
+msgid "Ihre Löschanfrage nach Art. 17 DSGVO wurde protokolliert und an die Verwaltung übermittelt."
+msgstr "Ihre Löschanfrage nach Art. 17 DSGVO wurde protokolliert und an die Verwaltung übermittelt."
+
+#: auth_kit/templates/auth_kit/profile.html:238
+msgid "Ihrem Benutzerkonto"
+msgstr "Ihrem Benutzerkonto"
+
+#: auth_kit/templates/auth_kit/profile.html:58
+msgid "Kontakt"
+msgstr "Kontakt"
+
+#: auth_kit/templates/auth_kit/profile.html:57
+msgid "Kontakt & Adresse"
+msgstr "Kontakt & Adresse"
+
+#: auth_kit/templates/auth_kit/profile.html:280
+msgid "Kontaktdaten speichern"
+msgstr "Kontaktdaten speichern"
+
+#: auth_kit/templates/auth_kit/profile.html:123 auth_kit/templates/auth_kit/profile.html:52
+msgid "Konto"
+msgstr "Konto"
+
+#: auth_kit/templates/auth_kit/profile.html:51
+msgid "Konto & Passwort"
+msgstr "Konto & Passwort"
+
+#: auth_kit/views.py:71
+msgid "Konto erfolgreich erstellt."
+msgstr "Konto erfolgreich erstellt."
+
+#: auth_kit/templates/auth_kit/register.html:4
+msgid "Konto erstellen"
+msgstr "Konto erstellen"
+
+#: auth_kit/templates/auth_kit/profile.html:20
+msgid "Konto, Passwort, Design, Auto-Updates und Datensicherung zentral an einem Ort verwalten."
+msgstr "Konto, Passwort, Design, Auto-Updates und Datensicherung zentral an einem Ort verwalten."
+
+#: auth_kit/templates/auth_kit/login.html:42
+msgid "Kostenlos registrieren"
+msgstr "Kostenlos registrieren"
+
+#: auth_kit/templates/auth_kit/register.html:65
+msgid "Kostenloses Konto erstellen"
+msgstr "Kostenloses Konto erstellen"
+
+#: auth_kit/templates/auth_kit/profile.html:428
+msgid "Laden Sie Ihre gespeicherten Konto-, Profil- und Einwilligungsdaten jederzeit als JSON-Datei herunter."
+msgstr "Laden Sie Ihre gespeicherten Konto-, Profil- und Einwilligungsdaten jederzeit als JSON-Datei herunter."
+
+#: auth_kit/templates/auth_kit/profile.html:315 auth_kit/templates/auth_kit/profile.html:341
+msgid "Land"
+msgstr "Land"
+
+#: auth_kit/templates/auth_kit/profile.html:399
+msgid "Legt fest, wer Ihre E-Mail-Adresse oder Telefonnummer sehen darf."
+msgstr "Legt fest, wer Ihre E-Mail-Adresse oder Telefonnummer sehen darf."
+
+#: auth_kit/templates/auth_kit/profile.html:32
+msgid "Listen-Builder"
+msgstr "Listen-Builder"
+
+#: auth_kit/templates/auth_kit/profile.html:442
+msgid "Löschanfrage senden"
+msgstr "Löschanfrage senden"
+
+#: auth_kit/templates/auth_kit/profile.html:320
+msgid "Löschen"
+msgstr "Löschen"
+
+#: auth_kit/templates/auth_kit/profile.html:439
+msgid "Löschung / Beendigung anfragen (Art. 17)"
+msgstr "Löschung / Beendigung anfragen (Art. 17)"
+
+#: auth_kit/templates/auth_kit/profile.html:22
+msgid "Mein Profil"
+msgstr "Mein Profil"
+
+#: auth_kit/templates/auth_kit/profile.html:288
+msgid "Meine Adressen"
+msgstr "Meine Adressen"
+
+#: auth_kit/templates/auth_kit/profile.html:430
+msgid "Meine Daten herunterladen (JSON)"
+msgstr "Meine Daten herunterladen (JSON)"
+
+#: auth_kit/templates/auth_kit/profile.html:276
+msgid "Mobil"
+msgstr "Mobil"
+
+#: auth_kit/forms.py:17 auth_kit/forms.py:74 auth_kit/templates/auth_kit/profile.html:191
+msgid "Nachname"
+msgstr "Nachname"
+
+#: auth_kit/templates/auth_kit/profile.html:329
+msgid "Neue Adresse hinzufügen"
+msgstr "Neue Adresse hinzufügen"
+
+#: auth_kit/views.py:461
+msgid "Neuer API-Token generiert."
+msgstr "Neuer API-Token generiert."
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:19
+msgid "Newsletter wieder aktiviert"
+msgstr "Newsletter wieder aktiviert"
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:4
+msgid "Newsletter-Abmeldung"
+msgstr "Newsletter-Abmeldung"
+
+#: auth_kit/templates/auth_kit/login.html:41
+msgid "Noch kein Konto?"
+msgstr "Noch kein Konto?"
+
+#: auth_kit/templates/auth_kit/profile.html:324
+msgid "Noch keine eigene Adresse hinterlegt."
+msgstr "Noch keine eigene Adresse hinterlegt."
+
+#: auth_kit/templates/auth_kit/profile.html:440
+msgid "Optionaler Hinweis…"
+msgstr "Optionaler Hinweis…"
+
+#: auth_kit/templates/auth_kit/profile.html:83
+msgid "Organisation & Branding"
+msgstr "Organisation & Branding"
+
+#: auth_kit/templates/auth_kit/profile.html:312 auth_kit/templates/auth_kit/profile.html:340
+msgid "Ort"
+msgstr "Ort"
+
+#: auth_kit/templates/auth_kit/profile.html:309 auth_kit/templates/auth_kit/profile.html:339
+msgid "PLZ"
+msgstr "PLZ"
+
+#: auth_kit/forms.py:18 auth_kit/templates/auth_kit/login.html:25
+msgid "Passwort"
+msgstr "Passwort"
+
+#: auth_kit/forms.py:19
+msgid "Passwort bestätigen"
+msgstr "Passwort bestätigen"
+
+#: auth_kit/views.py:139
+msgid "Passwort erfolgreich geändert."
+msgstr "Passwort erfolgreich geändert."
+
+#: auth_kit/templates/auth_kit/password_change.html:32
+msgid "Passwort speichern"
+msgstr "Passwort speichern"
+
+#: auth_kit/templates/auth_kit/password_change.html:10 auth_kit/templates/auth_kit/password_change.html:4 auth_kit/templates/auth_kit/profile.html:138
+msgid "Passwort ändern"
+msgstr "Passwort ändern"
+
+#: auth_kit/templates/auth_kit/profile.html:23
+msgid "Persönliche Daten, Kontakt, Passwort und Datenschutz zentral an einem Ort verwalten."
+msgstr "Persönliche Daten, Kontakt, Passwort und Datenschutz zentral an einem Ort verwalten."
+
+#: auth_kit/templates/auth_kit/profile.html:244
+msgid "Persönliche Kontaktdaten"
+msgstr "Persönliche Kontaktdaten"
+
+#: auth_kit/templates/auth_kit/profile.html:169
+msgid "Profil bearbeiten"
+msgstr "Profil bearbeiten"
+
+#: auth_kit/templates/auth_kit/profile.html:225
+msgid "Profil speichern"
+msgstr "Profil speichern"
+
+#: auth_kit/templates/auth_kit/register.html:12
+msgid "Registrieren"
+msgstr "Registrieren"
+
+#: auth_kit/templates/auth_kit/profile.html:97 auth_kit/templates/auth_kit/profile.html:98
+msgid "Shop"
+msgstr "Shop"
+
+#: auth_kit/templates/auth_kit/profile.html:97
+msgid "Shop & Commerce-Einstellungen"
+msgstr "Shop & Commerce-Einstellungen"
+
+#: auth_kit/templates/auth_kit/profile.html:501
+msgid "Shop-Einstellungen konnten nicht geladen werden."
+msgstr "Shop-Einstellungen konnten nicht geladen werden."
+
+#: auth_kit/templates/auth_kit/password_change.html:17
+msgid "Sicherheitsrelevant"
+msgstr "Sicherheitsrelevant"
+
+#: auth_kit/templates/auth_kit/profile.html:392
+msgid "Sichtbarkeit meiner Kontaktdaten (E-Mail / Telefon)"
+msgstr "Sichtbarkeit meiner Kontaktdaten (E-Mail / Telefon)"
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:20
+msgid "Sie erhalten künftig wieder Neuigkeiten und Newsletter."
+msgstr "Sie erhalten künftig wieder Neuigkeiten und Newsletter."
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:20
+msgid "Sie erhalten künftig wieder Vereinsinfos und Newsletter."
+msgstr "Sie erhalten künftig wieder Vereinsinfos und Newsletter."
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:25
+msgid "Sie wurden vom Newsletter abgemeldet. Ihr Widerruf wurde nach Art. 7 DSGVO protokolliert."
+msgstr "Sie wurden vom Newsletter abgemeldet. Ihr Widerruf wurde nach Art. 7 DSGVO protokolliert."
+
+#: auth_kit/templates/auth_kit/profile.html:434
+msgid "Sitzungsdauer:"
+msgstr "Sitzungsdauer:"
+
+#: auth_kit/templates/auth_kit/profile.html:44
+msgid "Solange diese einmalige Bestätigung aussteht, sind die Funktionen im Mitgliederbereich (z. B. Meine Werke, Termine, Kontaktdaten) gesperrt. Alle freiwilligen Veröffentlichungs-Schalter können Sie jederzeit deaktiviert lassen oder später ändern."
+msgstr "Solange diese einmalige Bestätigung aussteht, sind die Funktionen im Mitgliederbereich (z. B. Meine Werke, Termine, Kontaktdaten) gesperrt. Alle freiwilligen Veröffentlichungs-Schalter können Sie jederzeit deaktiviert lassen oder später ändern."
+
+#: auth_kit/templates/auth_kit/profile.html:203
+msgid "Sprache"
+msgstr "Sprache"
+
+#: auth_kit/templates/auth_kit/profile.html:250
+msgid "Status:"
+msgstr "Status:"
+
+#: auth_kit/templates/auth_kit/profile.html:434
+msgid "Std."
+msgstr "Std."
+
+#: auth_kit/templates/auth_kit/profile.html:306 auth_kit/templates/auth_kit/profile.html:338
+msgid "Straße & Hausnummer"
+msgstr "Straße & Hausnummer"
+
+#: auth_kit/templates/auth_kit/profile.html:195 auth_kit/templates/auth_kit/profile.html:272
+msgid "Telefon"
+msgstr "Telefon"
+
+#: auth_kit/templates/auth_kit/profile.html:158
+msgid "Token neu generieren"
+msgstr "Token neu generieren"
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:14
+msgid "Ungültiger oder abgelaufener Abmeldelink"
+msgstr "Ungültiger oder abgelaufener Abmeldelink"
+
+#: auth_kit/templates/auth_kit/profile.html:105
+msgid "Updates"
+msgstr "Updates"
+
+#: auth_kit/templates/auth_kit/profile.html:83
+msgid "Verein & Branding"
+msgstr "Verein & Branding"
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:29
+msgid "Versehentlich? Wieder anmelden"
+msgstr "Versehentlich? Wieder anmelden"
+
+#: auth_kit/views.py:318
+msgid "Vielen Dank! Ihre Datenschutz-Einstellungen wurden gespeichert und Ihr Mitgliederbereich ist freigeschaltet."
+msgstr "Vielen Dank! Ihre Datenschutz-Einstellungen wurden gespeichert und Ihr Mitgliederbereich ist freigeschaltet."
+
+#: auth_kit/forms.py:16 auth_kit/forms.py:73 auth_kit/templates/auth_kit/profile.html:187
+msgid "Vorname"
+msgstr "Vorname"
+
+#: auth_kit/templates/auth_kit/profile.html:91
+msgid "Webseite"
+msgstr "Webseite"
+
+#: auth_kit/templates/auth_kit/profile.html:90
+msgid "Webseite & Seiten verwalten"
+msgstr "Webseite & Seiten verwalten"
+
+#: auth_kit/templates/auth_kit/profile.html:380
+msgid "Widerrufen"
+msgstr "Widerrufen"
+
+#: auth_kit/templates/auth_kit/profile.html:42
+msgid "Willkommen! Bitte prüfen und bestätigen Sie zuerst Ihre Datenschutz-Einstellungen"
+msgstr "Willkommen! Bitte prüfen und bestätigen Sie zuerst Ihre Datenschutz-Einstellungen"
+
+#: auth_kit/views.py:105
+msgid "Willkommen! Ihr Konto wurde erfolgreich erstellt."
+msgstr "Willkommen! Ihr Konto wurde erfolgreich erstellt."
+
+#: auth_kit/templates/auth_kit/profile.html:199
+msgid "Zeitzone"
+msgstr "Zeitzone"
+
+#: auth_kit/views.py:80
+msgid "Zu viele Registrierungen in kurzer Zeit. Bitte versuchen Sie es später erneut."
+msgstr "Zu viele Registrierungen in kurzer Zeit. Bitte versuchen Sie es später erneut."
+
+#: auth_kit/templates/auth_kit/password_change.html:16
+msgid "Zugangsdaten"
+msgstr "Zugangsdaten"
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:16 auth_kit/templates/auth_kit/register.html:71
+msgid "Zum Login"
+msgstr "Zum Login"
+
+#: auth_kit/templates/auth_kit/newsletter_unsubscribed.html:21
+msgid "Zur Startseite"
+msgstr "Zur Startseite"
+
+#: auth_kit/templates/auth_kit/password_change.html:30
+msgid "Zurück"
+msgstr "Zurück"
+
+#: auth_kit/templates/auth_kit/profile.html:238
+msgid "ist noch kein Mitglieder-Eintrag zugeordnet. Bitte wenden Sie sich an die Verwaltung."
+msgstr "ist noch kein Mitglieder-Eintrag zugeordnet. Bitte wenden Sie sich an die Verwaltung."
+
+#: auth_kit/templates/auth_kit/profile.html:408
+msgid "zur Kenntnis genommen (Art. 13 DSGVO) und meine obige Auswahl geprüft."
+msgstr "zur Kenntnis genommen (Art. 13 DSGVO) und meine obige Auswahl geprüft."

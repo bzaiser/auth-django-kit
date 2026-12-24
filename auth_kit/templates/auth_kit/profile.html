@@ -377,7 +377,7 @@
                                         <span class="fw-semibold"><i class="bi {{ item.icon }} text-primary me-1"></i>{{ item.title }}</span>
                                         {% if item.last_log %}
                                         <span class="badge {% if item.last_log.granted %}text-bg-success{% else %}text-bg-secondary{% endif %} bg-opacity-75" style="font-size: 0.7rem;">
-                                            {% if item.last_log.granted %}Erteilt{% else %}Widerrufen{% endif %} · {{ item.last_log.created_at|date:"d.m.Y H:i" }}
+                                            {% if item.last_log.granted %}{% trans "Erteilt" %}{% else %}{% trans "Widerrufen" %}{% endif %} · {{ item.last_log.created_at|date:"d.m.Y H:i" }}
                                         </span>
                                         {% endif %}
                                     </div>

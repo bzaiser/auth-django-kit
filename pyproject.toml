@@ -18,4 +18,10 @@ include = ["auth_kit*"]
 [tool.setuptools.package-data]
 auth_kit = [
     "templates/**/*",
+    "locale/**/*",
 ]
+
+[tool.langkit]
+source_lang = "de"
+languages = ["de", "en", "fr", "es", "it"]
+package_dir = "auth_kit"

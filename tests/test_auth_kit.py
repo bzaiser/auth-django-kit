@@ -156,6 +156,22 @@ class AuthKitTests(TestCase):
                 ).exists()
             )
 
+    def test_five_language_b1_translations(self):
+        from django.utils import translation
+
+        expected = {
+            "de": "Anmelden",
+            "en": "Sign in",
+            "fr": "Connexion",
+            "es": "Iniciar sesión",
+            "it": "Accedi",
+        }
+        for lang, label in expected.items():
+            with translation.override(lang):
+                resp = self.client.get("/accounts/login/")
+                self.assertEqual(resp.status_code, 200)
+                self.assertContains(resp, label)
+
     def test_no_missing_migrations(self):
         call_command("makemigrations", "auth_kit", "--check", "--dry-run", verbosity=0)
 
