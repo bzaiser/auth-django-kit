@@ -9,7 +9,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
 from django.core.cache import cache
 from django.http import Http404, HttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, resolve_url
 from django.template import TemplateDoesNotExist
 from django.template.loader import get_template
 from django.urls import reverse, reverse_lazy
@@ -118,7 +118,18 @@ def register_view(request):
 
 
 class StudioLogoutView(LogoutView):
-    next_page = reverse_lazy("auth_kit:login")
+    next_page = None
+
+    def get_default_redirect_url(self):
+        configured = getattr(django_settings, "LOGOUT_REDIRECT_URL", None)
+        if configured:
+            return resolve_url(configured)
+        if apps.is_installed("site_kit"):
+            try:
+                return resolve_url("site_kit:home")
+            except Exception:
+                pass
+        return resolve_url("auth_kit:login")
 
     def dispatch(self, request, *args, **kwargs):
         resp = super().dispatch(request, *args, **kwargs)
