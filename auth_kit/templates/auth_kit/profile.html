@@ -25,7 +25,7 @@
     </div>
     {% if request.user.is_staff %}
     <div class="d-flex flex-wrap gap-2">
-        {% if seed_wizard_url %}
+        {% if seed_wizard_url and show_seed_wizard_btn %}
         <a href="{{ seed_wizard_url }}" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="bi bi-magic me-1"></i>{% trans "Ersteinrichtung" %}</a>
         {% endif %}
         {% if list_builder_url %}
@@ -41,7 +41,11 @@
     <div>
         <div class="fw-bold mb-1">{% trans "Willkommen! Bitte prüfen und bestätigen Sie zuerst Ihre Datenschutz-Einstellungen" %}</div>
         <div class="small">
+            {% if ds_is_npo_profile %}
             {% trans "Solange diese einmalige Bestätigung aussteht, sind die Funktionen im Mitgliederbereich (z. B. Meine Werke, Termine, Kontaktdaten) gesperrt. Alle freiwilligen Veröffentlichungs-Schalter können Sie jederzeit deaktiviert lassen oder später ändern." %}
+            {% else %}
+            {% trans "Solange diese einmalige Bestätigung aussteht, sind persönliche Bereichsfunktionen gesperrt. Alle freiwilligen Veröffentlichungs-Schalter können Sie jederzeit deaktiviert lassen oder später ändern." %}
+            {% endif %}
         </div>
     </div>
 </div>

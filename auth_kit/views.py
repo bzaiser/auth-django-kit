@@ -261,6 +261,19 @@ def profile_view(request):
             ctx["commerce_cfg"] = CommerceSettings.get_solo()
         except Exception:
             pass
+        show_seed_wizard_btn = False
+        if apps.is_installed("seed_kit"):
+            try:
+                from seed_kit.models import SetupWizardState
+                ws = SetupWizardState.get_solo()
+                has_existing_pages = False
+                if apps.is_installed("site_kit"):
+                    from site_kit.models import PublicPage
+                    has_existing_pages = PublicPage.objects.count() >= 2
+                show_seed_wizard_btn = not (ws.is_completed or ws.hide_on_start or has_existing_pages)
+            except Exception:
+                show_seed_wizard_btn = False
+        ctx["show_seed_wizard_btn"] = show_seed_wizard_btn
     return render(request, "auth_kit/profile.html", ctx)
 
 
